@@ -4,14 +4,19 @@ require 'includes/config/database.php'; // Conexión a la base de datos
 $db = conectarDB();
 
 // Verificar que el usuario esté logueado
-if (!isset($_SESSION['id_usuario'])) {
+if (!isset($_SESSION['id_usuario']) && !isset($_SESSION['id_cliente'])) {
     header('Location: /TicketXPress/log.php'); // Redirigir si no está logueado
     exit;
 }
 
+// Compatibilidad: usar id_cliente si existe
+if (!isset($_SESSION['id_usuario']) && isset($_SESSION['id_cliente'])) {
+    $_SESSION['id_usuario'] = $_SESSION['id_cliente'];
+}
+
 // Obtener datos del usuario logueado
 $nombre_usuario = $_SESSION['nombre'] ?? 'Invitado';
-$email_usuario = $_SESSION['email'] ?? 'No disponible';
+$email_usuario = $_SESSION['email'] ?? $_SESSION['cliente'] ?? 'No disponible';
 $id_usuario = $_SESSION['id_usuario']; // ID del usuario logueado
 
 // Si el formulario ha sido enviado, procesamos los datos.
@@ -19,9 +24,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $telefono = $_POST['telefono'];
     $evento_mensaje = $_POST['evento_mensaje'];
 
-    // Preparar la consulta SQL para insertar los datos
-    $con_sql = "INSERT INTO vender (id_usuario, telefono, evento_mensaje)
-                VALUES ('$id_usuario', '$telefono', '$evento_mensaje')";
+    // Preparar la consulta SQL para insertar los datos en proveedor
+    // Necesitamos nombre_proveedor, email, telefono, id_producto y mensaje_producto
+    $nombre_proveedor = $nombre_usuario;
+    $email = $email_usuario;
+    $id_producto = 1; // Por defecto, o podrías pedirlo en el formulario
+    
+    $con_sql = "INSERT INTO proveedor (nombre_proveedor, email, telefono, id_producto, mensaje_producto)
+                VALUES ('$nombre_proveedor', '$email', '$telefono', $id_producto, '$evento_mensaje')";
     
     // Ejecutar la consulta
     $res = mysqli_query($db, $con_sql);
@@ -60,10 +70,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Consulta SQL para obtener solo las solicitudes del usuario logueado
-$con_sql = "SELECT id, estado, fecha 
-            FROM vender 
-            WHERE id_usuario = $id_usuario"; // Filtrar por id_usuario
+// Consulta SQL para obtener solo las solicitudes del proveedor logueado (por email)
+$con_sql = "SELECT id, 'pendiente' as estado, NOW() as fecha 
+            FROM proveedor 
+            WHERE email = '$email_usuario'"; // Filtrar por email ya que proveedor no tiene id_usuario
 $res = mysqli_query($db, $con_sql);
 ?>
 
@@ -186,8 +196,10 @@ function getBadgeClass($estado) {
             return 'bg-success';
         case 'rechazado':
             return 'bg-danger';
+        case 'pendiente':
+            return 'bg-warning text-dark';
         default:
-            return 'bg-warning text-dark'; // Por defecto 'Pendiente'
+            return 'bg-secondary'; // Por defecto
     }
 }
 ?>
