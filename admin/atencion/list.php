@@ -48,7 +48,7 @@
                                     </thead>
                                     <tbody>
                                     <?php
-                                            $con_sql='select * from atencion';
+                                            $con_sql='select * from consulta';
                                             $res=mysqli_query($db,$con_sql);
                                             while($reg=$res->fetch_assoc())
                                             {
@@ -63,7 +63,7 @@
                                                 <td> <?php echo $reg['nombre'];?></td>
                                                 <td> <?php echo $reg['apellido'];?></td>
                                                 <td> <?php echo $reg['email'];?></td>
-                                                <td> <?php echo $reg['id_evento'];?></td>
+                                                <td> <?php echo $reg['id_producto'];?></td>
                                                 <td> <?php echo $reg['mensaje'];?></td>
                   
 

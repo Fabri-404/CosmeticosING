@@ -8,7 +8,7 @@ incluirTemplate('navbar');
 // Verifica si el parámetro "id" existe en la URL y es un ID válido
 if (isset($_GET['cod'])) {
     $id = intval($_GET['cod']);
-    $query = "SELECT * FROM atencion WHERE id = $id";
+    $query = "SELECT * FROM consulta WHERE id = $id";
     $result = mysqli_query($db, $query);
     $record = mysqli_fetch_assoc($result);
 
@@ -19,7 +19,7 @@ if (isset($_GET['cod'])) {
 
     // Ejecuta la eliminación si se envía el formulario (método POST)
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $deleteQuery = "DELETE FROM atencion WHERE id = $id";
+        $deleteQuery = "DELETE FROM consulta WHERE id = $id";
         $deleteResult = mysqli_query($db, $deleteQuery);
 
         if ($deleteResult) {
@@ -101,7 +101,7 @@ if (isset($_GET['cod'])) {
                             </div>
                             <div class="form-group">
                                 <label for="id_evento">ID Evento</label>
-                                <input type="text" class="form-control" name="id_evento" required value="<?php echo $record['id_evento']; ?>" disabled>
+                                <input type="text" class="form-control" name="id_evento" required value="<?php echo $record['id_producto']; ?>" disabled>
                             </div>
                             <div class="form-group">
                                 <label for="mensaje">Mensaje</label>

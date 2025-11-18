@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $captcha = $_POST['captcha'];
 
     // Insertar nuevo registro
-    $insertQuery = "INSERT INTO atencion (nombre, apellido, email, id_evento, mensaje, captcha) VALUES ('$nombre', '$apellido', '$email', $id_evento, '$mensaje', '$captcha')";
+    $insertQuery = "INSERT INTO consulta (nombre, apellido, email, id_producto, mensaje, captcha) VALUES ('$nombre', '$apellido', '$email', $id_evento, '$mensaje', '$captcha')";
     $insertResult = mysqli_query($db, $insertQuery);
 
     if ($insertResult) {
@@ -51,11 +51,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <legend>Vendedor</legend>
                     <select name="id_evento" id="id_evento">
                         <?php
-                        $con_sql="select * from atencion";
+                        $con_sql="select * from producto";
                         $res=mysqli_query($db,$con_sql);
                         while($reg=$res->fetch_assoc()){
                         ?>
-                        <option value="<?php echo $reg['id']?>"><?php echo $reg['titulo']." ".$reg['ubicacion']." ".$reg['precio']?></option>
+                        <option value="<?php echo $reg['id']?>"><?php echo $reg['nombre_producto']." ".$reg['categoria']." ".$reg['precio']?></option>
                         
                         <?php
                         }

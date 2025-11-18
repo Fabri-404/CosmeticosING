@@ -12,7 +12,7 @@ incluirTemplate('navbar');
 // Verifica si el parámetro "id" existe en la URL y es un ID válido
 if (isset($_GET['cod'])) {
     $id = intval($_GET['cod']);
-    $query = "SELECT * FROM atencion WHERE id = $id";
+    $query = "SELECT * FROM consulta WHERE id = $id";
     $result = mysqli_query($db, $query);
     $atencion = mysqli_fetch_assoc($result);
 
@@ -29,11 +29,11 @@ if (isset($_GET['cod'])) {
         $id_evento = $_POST['id_evento'];
         $mensaje = $_POST['mensaje'];
 
-        $updateQuery = "UPDATE atencion SET 
+        $updateQuery = "UPDATE consulta SET 
             nombre = '$nombre', 
             apellido = '$apellido', 
             email = '$email', 
-            id_evento = $id_evento, 
+            id_producto = $id_evento, 
             mensaje = '$mensaje' 
             WHERE id = $id";
         $updateResult = mysqli_query($db, $updateQuery);
@@ -93,15 +93,15 @@ if (isset($_GET['cod'])) {
                         <label>Evento:</label>
                         <select name="id_evento" class="form-control" required>
                             <?php
-                            // Obtener todos los eventos de la base de datos
-                            $eventoQuery = "SELECT * FROM evento";
+                            // Obtener todos los productos de la base de datos
+                            $eventoQuery = "SELECT * FROM producto";
                             $eventoResult = mysqli_query($db, $eventoQuery);
 
-                            // Mostrar todas las opciones de eventos
+                            // Mostrar todas las opciones de productos
                             while ($evento = mysqli_fetch_assoc($eventoResult)) {
-                                // Comprobar si el evento es el que está asociado a la atención
-                                $selected = ($atencion['id_evento'] == $evento['id']) ? 'selected' : '';
-                                echo "<option value='" . $evento['id'] . "' $selected>" . $evento['titulo'] . " - " . $evento['ubicacion'] . " - $" . $evento['precio'] . "</option>";
+                                // Comprobar si el producto es el que está asociado a la consulta
+                                $selected = ($atencion['id_producto'] == $evento['id']) ? 'selected' : '';
+                                echo "<option value='" . $evento['id'] . "' $selected>" . $evento['nombre_producto'] . " - " . $evento['categoria'] . " - $" . $evento['precio'] . "</option>";
                             }
                             ?>
                         </select>

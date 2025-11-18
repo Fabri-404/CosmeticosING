@@ -7,7 +7,7 @@ incluirTemplate('navbar');
 
 if (isset($_GET['cod'])) {
     $id = intval($_GET['cod']);
-    $query = "SELECT * FROM atencion WHERE id = $id";
+    $query = "SELECT * FROM consulta WHERE id = $id";
     $result = mysqli_query($db, $query);
     $record = mysqli_fetch_assoc($result);
 
@@ -55,7 +55,7 @@ if (isset($_GET['cod'])) {
                             </div>
                             <div class="form-group">
                                 <label for="id_evento">ID Evento</label>
-                                <input type="text" class="form-control" value="<?php echo $record['id_evento']; ?>" disabled>
+                                <input type="text" class="form-control" value="<?php echo $record['id_producto']; ?>" disabled>
                             </div>
                             <div class="form-group">
                                 <label for="mensaje">Mensaje</label>

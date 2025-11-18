@@ -10,7 +10,7 @@ if ($_POST) {
     $mensaje = $_POST['mensaje'];
     $captcha = $_POST['captcha'];
 
-    $con_sql = "INSERT INTO atencion (nombre, apellido, email, id_evento, mensaje, captcha)
+    $con_sql = "INSERT INTO consulta (nombre, apellido, email, id_producto, mensaje, captcha)
                 VALUES ('$nombre', '$apellido', '$email', $id_evento, '$mensaje', '$captcha')";
     $res = mysqli_query($db, $con_sql);
 
