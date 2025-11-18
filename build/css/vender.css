@@ -1,0 +1,80 @@
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap");
+
+body {
+    background-image: url('/TicketXPress/build/img/difuminado.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover; /* Mantén cover si deseas cubrir toda la pantalla */
+    background-attachment: fixed; /* Mantén la imagen fija mientras se hace scroll */
+    height: auto; /* Asegura que el fondo cubra según el contenido */
+    width: 100%;
+    font-family: "Ubuntu", sans-serif;
+}
+
+
+/* Styles for the form */
+.form-container {
+    max-width: 400px;
+    margin: auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 50px;
+    margin-bottom: 50px;
+    font-family: "Ubuntu", sans-serif;
+}
+
+.form-header img {
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+.form-header h5 {
+    font-weight: normal;
+    color: #333;
+}
+
+.form-group label {
+    font-weight: bold;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 10px;
+    background-color: #FFD700;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-submit:hover {
+    background-color: #bda000;
+}
+
+.modal-body h1 {
+    font-size: 18px;
+    font-weight: normal;
+}
+
+.form-container .form-header img {
+    width: 250px;
+    height: 200px; 
+    margin-bottom: 15px;
+    border-radius: 15px;
+}.btn-top-right {
+    position: absolute;
+    top: 170px;
+    right: 60px;
+}
