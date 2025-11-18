@@ -14,7 +14,7 @@ if ($_POST) {
     $password_hash = password_hash($password, PASSWORD_BCRYPT); // Encriptar la contraseña
 
     // Insertar los datos en la base de datos
-    $con_sql = "INSERT INTO usuario (nombre, apellido, email, password, rol) 
+    $con_sql = "INSERT INTO cliente (nombre, apellido, email, password, rol) 
                 VALUES ('$nombre', '$apellido', '$email', '$password_hash', '$rol')";
 
     $res = mysqli_query($db, $con_sql);

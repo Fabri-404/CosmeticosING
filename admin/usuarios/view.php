@@ -10,7 +10,7 @@ if (isset($_GET['cod'])) {
     $id = intval($_GET['cod']); // Asegurarse de que el ID sea un entero válido
 
     // Consulta para obtener los detalles del usuario
-    $query = "SELECT * FROM usuario WHERE id = $id";
+    $query = "SELECT * FROM cliente WHERE id = $id";
     $result = mysqli_query($db, $query);
 
     // Verificar si la consulta se ejecutó correctamente

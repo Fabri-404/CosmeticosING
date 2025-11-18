@@ -8,7 +8,7 @@ incluirTemplate('navbar');
 // Verifica si el parámetro "cod" existe en la URL y es un ID válido
 if (isset($_GET['cod'])) { 
     $id = intval($_GET['cod']); 
-    $query = "SELECT * FROM usuario WHERE id = $id"; 
+    $query = "SELECT * FROM cliente WHERE id = $id"; 
     $result = mysqli_query($db, $query); 
     $record = mysqli_fetch_assoc($result); 
 
@@ -19,7 +19,7 @@ if (isset($_GET['cod'])) {
 
     // Ejecuta la eliminación si se envía el formulario (método POST)
     if ($_SERVER['REQUEST_METHOD'] === 'POST') { 
-        $deleteQuery = "DELETE FROM usuario WHERE id = $id"; 
+        $deleteQuery = "DELETE FROM cliente WHERE id = $id"; 
         $deleteResult = mysqli_query($db, $deleteQuery); 
 
         if ($deleteResult) { 

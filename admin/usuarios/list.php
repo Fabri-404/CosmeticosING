@@ -6,7 +6,7 @@ require '../../includes/funciones.php';
 incluirTemplate('navbar');
 
 // Consulta para obtener los usuarios
-$query = 'SELECT id, nombre, apellido, email, password, rol FROM usuario';
+$query = 'SELECT id, nombre, apellido, email, password, rol FROM cliente';
 $res = mysqli_query($db, $query);
 
 // Manejo de errores si no se obtiene la lista de usuarios

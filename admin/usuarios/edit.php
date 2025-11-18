@@ -8,7 +8,7 @@ if (isset($_GET['cod'])) {
     $id = intval($_GET['cod']); // Asegúrate de que 'cod' es un ID válido
 
     // Consulta para obtener el registro
-    $query = "SELECT * FROM usuario WHERE id = $id";
+    $query = "SELECT * FROM cliente WHERE id = $id";
     $result = mysqli_query($db, $query);
     
     if ($result && mysqli_num_rows($result) > 0) {
@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $rol = mysqli_real_escape_string($db, $rol);
 
     // Actualizar el usuario en la base de datos
-    $query = "UPDATE usuario SET 
+    $query = "UPDATE cliente SET 
               nombre = '$nombre', 
               apellido = '$apellido', 
               email = '$email', 
