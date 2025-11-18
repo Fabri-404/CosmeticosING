@@ -9,18 +9,23 @@ if (!isset($_SESSION['login']) || !$_SESSION['login']) {
     exit;
 }
 
+// Compatibilidad: usar id_cliente si existe
+if (!isset($_SESSION['id_usuario']) && isset($_SESSION['id_cliente'])) {
+    $_SESSION['id_usuario'] = $_SESSION['id_cliente'];
+}
+
 // Obtener el ID del usuario logueado desde la sesión
 $id_usuario = $_SESSION['id_usuario'];
 
 // Consulta para obtener los datos del carrito del usuario logueado
 $query = "
-    SELECT c.id, u.nombre AS usuario, e.titulo AS evento, e.imagen, 
-           s.servicios_adicionales AS servicio, c.cantidad
+    SELECT c.id, u.nombre AS usuario, e.nombre_producto AS evento, e.imagen, 
+           s.servicio AS servicio, c.cantidad
     FROM carrito c
-    JOIN usuario u ON c.id_usuario = u.id
-    JOIN evento e ON c.id_evento = e.id
-    LEFT JOIN servicios s ON c.id_servicio = s.id
-    WHERE c.id_usuario = $id_usuario
+    JOIN cliente u ON c.id_cliente = u.id
+    JOIN producto e ON c.id_producto = e.id
+    LEFT JOIN servicio_adicional s ON c.id_servicio = s.id
+    WHERE c.id_cliente = $id_usuario
 ";
 $resultado = mysqli_query($db, $query);
 
