@@ -50,7 +50,7 @@ $isAdmin = isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin';
         
     </div>
     <div class="footerBottom">
-        <p>Copyright &copy;2025 <span class="designer">UMSA WEB - 3</span>  </p>
+        <p>Copyright &copy;2025 <span class="designer">UMSA INGENIERIA DE SISTEMAS</span>  </p>
     </div> 
 </footer>
 

@@ -197,7 +197,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <button class="ghost" id="signIn">Inicia sesión</button>
                 </div>
                 <div class="overlay-panel overlay-right">
-                    <h1>Bienvenido a Ticket X Press</h1>
+                    <h1>Bienvenido a Beauty X Care</h1>
                     <p>Crea tu cuenta</p>
                     <button class="ghost" id="signUp">Registrar</button>
                 </div>

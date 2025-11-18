@@ -93,7 +93,7 @@ if (isset($_GET['cod'])) {
                                 <input type="text" class="form-control" name="usuario" required value="<?php echo $record['usuario']; ?>" disabled>
                             </div>
                             <div class="form-group">
-                                <label for="evento">Evento</label>
+                                <label for="evento">Producto</label>
                                 <input type="text" class="form-control" name="evento" required value="<?php echo $record['evento']; ?>" disabled>
                             </div>
                             <div class="form-group">

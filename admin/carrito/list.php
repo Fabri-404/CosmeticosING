@@ -31,7 +31,7 @@ if (!$db) {
                         <div class="card-body">
                             <div class="bd-example center-buttons">
                                 <a href="/TicketXPress/admin/carrito/create.php" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Nuevo</a>
-                                <a href="/TicketXPress/admin/reportes/rpt_pdf_total_eventos.php" class="btn btn-primary btn-sm" target="_blank"><i class="fas fa-file-pdf"></i> Reporte</a>
+                                <a href="/TicketXPress/admin/reportes/reportecarrito.php" class="btn btn-primary btn-sm" target="_blank"><i class="fas fa-file-pdf"></i> Reporte</a>
                             </div>
                         </div>
                     </div>
@@ -51,7 +51,7 @@ if (!$db) {
                                         <th>Opciones</th>
                                         <th>Id</th>
                                         <th>Usuario</th>
-                                        <th>Evento</th>
+                                        <th>Producto</th>
                                         <th>Servicio</th>
                                         <th>Cantidad</th>
                                     </tr>

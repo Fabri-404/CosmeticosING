@@ -110,7 +110,7 @@ if (isset($_GET['cod'])) {
 
                 <!-- Evento -->
                 <div class="form-group">
-                    <label>Evento:</label>
+                    <label>Producto:</label>
                     <select name="id_evento" class="form-control" required>
                         <?php while($evento = mysqli_fetch_assoc($eventosResult)): ?>
                             <option value="<?php echo $evento['id']; ?>" <?php echo ($evento['id'] == $carrito['id_producto']) ? 'selected' : ''; ?>>
