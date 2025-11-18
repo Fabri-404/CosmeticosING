@@ -14,7 +14,7 @@ class PDF extends FPDF
     function Header()
     {
         $this->SetFont('Arial', 'B', 12);
-        $this->Cell(0, 10, "Reporte de Usuarios", 0, 1, 'C');
+        $this->Cell(0, 10, "Reporte de Clientes", 0, 1, 'C');
     }
 
     function Footer()
@@ -25,10 +25,10 @@ class PDF extends FPDF
     }
 }
 
-// Función para obtener los usuarios desde la base de datos
+// Función para obtener los clientes desde la base de datos
 function obtenerUsuarios() {
     $db = conectarDB(); // Establecer la conexión con la base de datos
-    $sql = "SELECT id, nombre, apellido, email, rol FROM usuario"; // Consulta para obtener todos los usuarios
+    $sql = "SELECT id, nombre, apellido, email, rol FROM cliente"; // Consulta para obtener todos los clientes
     $result = mysqli_query($db, $sql); // Ejecutar la consulta
 
     // Comprobar si la consulta devolvió resultados
@@ -72,7 +72,7 @@ if (!empty($usuarios)) {
         $pdf->Ln();
     }
 } else {
-    $pdf->Cell(0, 10, 'No hay usuarios disponibles', 0, 1, 'C');
+    $pdf->Cell(0, 10, 'No hay clientes disponibles', 0, 1, 'C');
 }
 
 // Generar el archivo PDF
