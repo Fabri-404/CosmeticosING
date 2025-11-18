@@ -111,11 +111,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ticket x Press</title>
+    <title>Beauty x Care</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="/TicketXPress/build/css/app.css">
-    <link rel="stylesheet" href="/TicketXPress/build/css/index.css">
+    <link rel="stylesheet" href="/TicketXPress/build/css/app.css?v=3.0">
+    <link rel="stylesheet" href="/TicketXPress/build/css/index.css?v=4.0">
 </head>
 
 <body>
@@ -125,13 +125,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ?>
 
     <div class='contenido'>
-        <h1>- - - EVENTOS POPULARES - - -</h1>
+        <h1>- - - PRODUCTOS POPULARES - - -</h1>
         <div class="bannerevento">
             <div class="card mb-3">
-                <img src="/TicketXPress/build/img/bannermain.png" class="card-img-top" alt="...">
+                <img src="/TicketXPress/build/img/BAN.png" class="card-img-top" alt="...">
                 <div class="card-body">
-                    <h5 class="card-title">Electro Preste 2025</h5>
-                    <p class="card-text">Vive la fusión de música, arte y tecnología en una experiencia única. ¡No te lo pierdas!</p>
+                    <h5 class="card-title">Ciuda tu piel con Essencial para el verano</h5>
+                    <p class="card-text">convirtiendo tu rutina en una experiencia de spa. Ideal para quienes buscan resultados visibles y un brillo saludable al instante.</p>
                     <p class="card-text"><small class="text-body-secondary">Actualizada hace 3 minutos</small></p>
                 </div>
             </div>
@@ -140,10 +140,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="row row-cols-1 row-cols-md-3 g-4">
                 <div class="col">
                     <div class="card h-100 tarjeta-espacio">
-                        <img src="/TicketXPress/build/img/img1.jpg" class="card-img-top" alt="...">
+                        <img src="/TicketXPress/build/img/lips.png" class="card-img-top" alt="...">
                         <div class="card-body">
-                            <h5 class="card-title">Noche en el cementerio</h5>
-                            <p class="card-text">trévete a vivir una experiencia única y llena de misterio. Sumérgete en una noche de historias, recorridos y leyendas en un ambiente oscuro y enigmático. ¿Te atreves a asistir?
+                            <h5 class="card-title">Volumen Extremo para una Mirada Impactante</h5>
+                            <p class="card-text">Descubre la máscara de pestañas que transforma tu mirada desde la primera pasada. Su fórmula ultranegra y su cepillo de cerdas densas aportan un volumen espectacular, dejando tus pestañas más largas, definidas y llenas de intensidad.
                             </p>
                         </div>
                         <div class="card-footer">
@@ -153,10 +153,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
                 <div class="col">
                     <div class="card h-100 tarjeta-espacio">
-                        <img src="/TicketXPress/build/img/img2.jpg" class="card-img-top" alt="...">
+                        <img src="/TicketXPress/build/img/lips1.png" class="card-img-top" alt="...">
                         <div class="card-body">
-                            <h5 class="card-title">Star Wars Fan Club Bolivia</h5>
-                            <p class="card-text">Únete a otros fans de Star Wars para celebrar la saga que nos une a todos. Disfruta de charlas, cosplay, actividades y sorpresas en un evento lleno de la Fuerza.</p>
+                            <h5 class="card-title">Cuidado Facial Premium para una Piel Radiante</h5>
+                            <p class="card-text">Descubre nuestra línea de cuidado facial diseñada para nutrir, hidratar y revitalizar tu piel. Con ingredientes naturales y tecnología avanzada, lograrás un cutis radiante y saludable.</p>
                         </div>
                         <div class="card-footer">
                             <small class="text-body-secondary">Actualizada hace 10 minutos</small>
@@ -171,7 +171,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="timeline-container left">
                 <div class="content">
                     <h3>Nuestros inicios</h3>
-                    <p>Ticket X Press se fundó con la misión de ofrecer una plataforma segura y confiable para la venta de tickets en Bolivia, facilitando el acceso a eventos a través de tecnología avanzada y un compromiso con la autenticidad.</p>
+                    <p>Beauty X Care de Bolivia nació con la visión de ofrecer productos de belleza accesibles, seguros y de alta calidad, enfocándose en el cuidado personal y el bienestar de la piel. Desde el principio, buscamos acercar las mejores tendencias en cosmética a todas las personas, sin importar dónde se encuentren.</p>
                 </div>
                 <div class="circle">
                     <img src="./build/img/som1">
@@ -184,13 +184,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
                 <div class="content">
                     <h3>Confianza</h3>
-                    <p>A medida que crecía la confianza en Ticket X Press, más organizadores de eventos comenzaron a elegirnos como sus socios de venta de entradas, confiando en nosotros para promover y manejar sus eventos.</p>
+                    <p>A medida que crecía la confianza en Beauty X Care, más personas comenzaron a elegirnos como su marca de productos de belleza, confiando en nosotros para cuidar y resaltar su piel.</p>
                 </div>
             </div>
             <div class="timeline-container left">
                 <div class="content">
                     <h3>Interfaz</h3>
-                    <p>Ticket X Press se enfocó en mejorar la experiencia de compra, introduciendo características como boletos electrónicos seguros y opciones de pago rápidas, lo que hizo que asistir a eventos fuera más fácil para todos.</p>
+                    <p>Beauty X Care se enfocó en mejorar la experiencia de compra, introduciendo características como boletos electrónicos seguros y opciones de pago rápidas, lo que hizo que asistir a eventos fuera más fácil para todos.</p>
                 </div>
                 <div class="circle">
                     <img src="./build/img/somos3.png">
@@ -202,13 +202,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
                 <div class="content">
                     <h3>Bolivia</h3>
-                    <p>Hoy en día, Ticket X Press se ha convertido en una de las principales opciones de ticketing en Bolivia, conectando a miles de personas con experiencias inolvidables.</p>
+                    <p>Hoy en día, Beauty X Care se ha convertido en una de las principales opciones de productos de belleza en Bolivia, conectando a miles de personas con experiencias inolvidables.</p>
                 </div>
             </div>
         </div>
         <br><br><br><br><br><br><br>
 
-        <h1>- - - CIUDADES VISITADAS - - -</h1>
+        <h1>- - - PUNTOS EN TU CIUDAD - - -</h1>
         <div class="cuidades">
             <div id="carouselExampleFade" class="carousel slide carousel-fade">
                 <div class="carousel-inner">
