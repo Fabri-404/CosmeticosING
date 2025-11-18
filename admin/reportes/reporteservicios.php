@@ -28,7 +28,7 @@ class PDF extends FPDF
 // Función para obtener los servicios desde la base de datos
 function obtenerServicios() {
     $db = conectarDB(); // Establecer la conexión con la base de datos
-    $sql = "SELECT id, servicios_adicionales, precio, caracteristicas, detalle FROM servicios"; // Consulta actualizada
+    $sql = "SELECT id, servicio, precio, caracteristicas, detalle, img, codigo_producto FROM servicio_adicional"; // Consulta actualizada
     $result = mysqli_query($db, $sql); // Ejecutar la consulta
 
     // Comprobar si la consulta devolvió resultados
@@ -54,16 +54,53 @@ $servicios = obtenerServicios();
 // Generar el reporte con el nuevo formato
 if (!empty($servicios)) {
     foreach ($servicios as $servicio) {
-        $pdf->SetFont('Arial', 'B', 10);
-        $pdf->Cell(0, 10, "ID: " . $pdf->convertxt($servicio['id']), 0, 1);
+        // Guardar posición Y actual
+        $yInicio = $pdf->GetY();
+        
+        // Verificar si hay espacio suficiente en la página
+        if ($yInicio > 240) {
+            $pdf->AddPage();
+            $yInicio = $pdf->GetY();
+        }
+        
+        // Imagen del servicio
+        $imagePath = '../servicios/imagenes/' . $servicio['img'];
+        if (file_exists($imagePath) && !empty($servicio['img'])) {
+            $pdf->Image($imagePath, 10, $yInicio, 40, 40);
+        }
+        
+        // Información del servicio (al lado de la imagen)
+        $pdf->SetX(55);
+        $pdf->SetFont('Arial', 'B', 11);
+        $pdf->Cell(0, 6, "ID: " . $pdf->convertxt($servicio['id']), 0, 1);
+        
+        $pdf->SetX(55);
+        $pdf->SetFont('Arial', 'B', 12);
+        $pdf->Cell(0, 6, $pdf->convertxt($servicio['servicio']), 0, 1);
+        
+        $pdf->SetX(55);
         $pdf->SetFont('Arial', '', 10);
-        $pdf->Cell(0, 10, "Precio: $" . number_format($servicio['precio'], 2), 0, 1);
-        $pdf->Cell(0, 10, "Servicios Adicionales: " . $pdf->convertxt($servicio['servicios_adicionales']), 0, 1);
+        $pdf->Cell(0, 6, "Codigo Producto: " . $pdf->convertxt($servicio['codigo_producto']), 0, 1);
+        
+        $pdf->SetX(55);
+        $pdf->Cell(0, 6, "Precio: Bs " . number_format($servicio['precio'], 2), 0, 1);
+        
+        // Mover debajo de la imagen para características y detalles
+        $pdf->SetY($yInicio + 45);
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->Cell(0, 6, "Caracteristicas:", 0, 1);
+        $pdf->SetFont('Arial', '', 9);
+        $pdf->MultiCell(0, 5, $pdf->convertxt($servicio['caracteristicas']), 0, 'L');
+        
         $pdf->Ln(2);
-        $pdf->MultiCell(0, 10, "Características:\n" . $pdf->convertxt($servicio['caracteristicas']), 0, 'L');
-        $pdf->Ln(2);
-        $pdf->MultiCell(0, 10, "Detalle:\n" . $pdf->convertxt($servicio['detalle']), 0, 'L');
-        $pdf->Ln(10); // Espaciado entre servicios
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->Cell(0, 6, "Detalle:", 0, 1);
+        $pdf->SetFont('Arial', '', 9);
+        $pdf->MultiCell(0, 5, $pdf->convertxt($servicio['detalle']), 0, 'L');
+        
+        $pdf->Ln(5); // Espaciado entre servicios
+        $pdf->Line(10, $pdf->GetY(), 200, $pdf->GetY()); // Línea separadora
+        $pdf->Ln(5);
     }
 } else {
     $pdf->Cell(0, 10, 'No hay servicios disponibles', 0, 1, 'C');
