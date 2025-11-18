@@ -32,75 +32,64 @@ include "includes/templates/navbar.php"
                 </div>
             </div>
             <div class="contact-text">
-                <h2>Facebook</h2>
-                <p>Encuéntranos en Facebook para estar al tanto de nuestras últimas noticias y eventos. 🎉</p>
-                <p>Interacciona con nuestra comunidad y recibe recomendaciones personalizadas para tus eventos favoritos.</p>
-                <p>Forma parte de una red que conecta a miles de asistentes y organizadores en Bolivia. 📲</p>
-            </div>
-        </div>
-        <!-- Sección de Instagram -->
-        <div class="contact-section reverse">
-            <div class="contact-text">
-                <h2>Instagram</h2>
-                <p>Síguenos en Instagram para ver nuestras fotos y videos más recientes. 📸</p>
-                <p>Descubre contenido exclusivo, historias detrás de cámaras y los mejores momentos de cada evento.</p>
-                <p>¡Etiqueta a tus amigos y comparte tu experiencia con Ticket X Press usando #TicketXPress! 🌟</p>
-            </div>
-            <div id="carouselInstagram" class="carousel slide" data-bs-ride="carousel">
-                <div class="carousel-inner">
-                    <div class="carousel-item active">
-                        <img src="./build/img/insta1.png" class="d-block w-100" alt="Instagram Image 1">
-                    </div>
-                    <div class="carousel-item">
-                        <img src="./build/img/insta2.jpg" class="d-block w-100" alt="Instagram Image 2">
-                    </div>
-                    <div class="carousel-item">
-                        <img src="./build/img/insta3.jpg" class="d-block w-100" alt="Instagram Image 3">
-                    </div>
-                </div>
-            </div>
-        </div>
+    <h2>Facebook</h2>
+    <p>Encuéntranos en Facebook y mantente al día con nuestros nuevos lanzamientos y tips de cuidado personal. 💄</p>
+    <p>Interacciona con nuestra comunidad y descubre recomendaciones de productos según tus necesidades.</p>
+    <p>Forma parte de una red que comparte belleza, bienestar y experiencias reales en Bolivia. 📲</p>
+</div>
+</div>
 
-
-        <!-- Sección de YouTube -->
-        <div class="contact-section">
-            <div id="carouselYouTube" class="carousel slide" data-bs-ride="carousel">
-                <div class="carousel-inner">
-                    <div class="carousel-item active">
-                        <img src="./build/img/ytb1.png" class="d-block w-100" alt="YouTube Image 1">
-                    </div>
-                    <div class="carousel-item">
-                        <img src="./build/img/ytb2.jpg" class="d-block w-100" alt="YouTube Image 2">
-                    </div>
-                    <div class="carousel-item">
-                        <img src="./build/img/ytb3.avif" class="d-block w-100" alt="YouTube Image 3">
-                    </div>
-                </div>
+<!-- Sección de Instagram -->
+<div class="contact-section reverse">
+    <div class="contact-text">
+        <h2>Instagram</h2>
+        <p>Síguenos en Instagram para ver fotos y videos de nuestros productos en acción. 📸</p>
+        <p>Descubre contenido exclusivo, rutinas de skincare y demostraciones de maquillaje.</p>
+        <p>¡Etiqueta a tus amigos y comparte tu experiencia con Beauty X Care usando #BeautyXCare! 🌟</p>
+    </div>
+    <div id="carouselInstagram" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="./build/img/insta1.png" class="d-block w-100" alt="Instagram Image 1">
             </div>
-            <div class="contact-text">
-                <h2>YouTube</h2>
-                <p>Suscríbete a nuestro canal de YouTube para ver nuestros últimos videos y transmisiones en vivo. 🎥</p>
-                <p>Aprende más sobre cómo trabajamos y descubre consejos para maximizar tu experiencia en eventos.</p>
-                <p>Explora entrevistas, tutoriales y contenido exclusivo de los eventos más destacados. 🚀</p>
-            </div>
-        </div>
-
-        <!-- Sección de Comunidad -->
-        <h1> - - - COMUNIDAD - - - </h1>
-        <div class="comment-box">
-            <p>"Gracias a Ticket X Press, organizar nuestro evento fue más fácil que nunca. Su sistema es rápido y confiable. ¡Altamente recomendado!"</p>
-            <p>- Carlos Mendoza</p>
-        </div>
-        <div class="comment-box">
-            <p>"Siempre compro mis entradas con Ticket X Press. Me encanta lo fácil que es usar su plataforma. ¡Sigan así!"</p>
-            <p>- María Fernández</p>
-        </div>
-        <div class="comment-box">
-            <p>"Ticket X Press no solo es práctico, sino que también tiene el mejor soporte al cliente. Resolvieron todas mis dudas rápidamente."</p>
-            <p>- Luis Gutiérrez</p>
         </div>
     </div>
-    <br><br>
+</div>
+
+<!-- Sección de YouTube -->
+<div class="contact-section">
+    <div id="carouselYouTube" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="./build/img/ytb1.png" class="d-block w-100" alt="YouTube Image 1">
+            </div>
+        </div>
+    </div>
+    <div class="contact-text">
+        <h2>YouTube</h2>
+        <p>Suscríbete a nuestro canal para ver tutoriales, reseñas y contenido educativo sobre cuidado personal. 🎥</p>
+        <p>Aprende más sobre cómo usar cada producto y descubre consejos para mejorar tu rutina diaria.</p>
+        <p>Explora demostraciones, comparativas y contenido exclusivo de Beauty X Care. 🚀</p>
+    </div>
+</div>
+
+<!-- Sección de Comunidad -->
+<h1> - - - COMUNIDAD - - - </h1>
+<div class="comment-box">
+    <p>"Los productos de Beauty X Care transformaron mi rutina de skincare. ¡Resultados increíbles desde la primera semana!"</p>
+    <p>- Carla Rodríguez</p>
+</div>
+<div class="comment-box">
+    <p>"Amo la calidad de sus productos. Siempre compro mis cremas y serums aquí. ¡Totalmente recomendados!"</p>
+    <p>- Andrea Salinas</p>
+</div>
+<div class="comment-box">
+    <p>"El servicio al cliente es excelente. Me ayudaron a elegir el producto ideal para mi tipo de piel."</p>
+    <p>- Diego Morales</p>
+</div>
+
+<br><br>
+
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
