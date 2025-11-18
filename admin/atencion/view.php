@@ -53,10 +53,7 @@ if (isset($_GET['cod'])) {
                                 <label for="email">Email</label>
                                 <input type="email" class="form-control" value="<?php echo $record['email']; ?>" disabled>
                             </div>
-                            <div class="form-group">
-                                <label for="id_evento">ID Evento</label>
-                                <input type="text" class="form-control" value="<?php echo $record['id_producto']; ?>" disabled>
-                            </div>
+                    
                             <div class="form-group">
                                 <label for="mensaje">Mensaje</label>
                                 <textarea class="form-control" disabled><?php echo $record['mensaje']; ?></textarea>

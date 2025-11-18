@@ -90,7 +90,7 @@ if (isset($_GET['cod'])) {
 
                     <!-- Dropdown para seleccionar el evento -->
                     <div class="form-group">
-                        <label>Evento:</label>
+                        <label>Tipo:</label>
                         <select name="id_evento" class="form-control" required>
                             <?php
                             // Obtener todos los productos de la base de datos

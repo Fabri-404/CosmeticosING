@@ -32,9 +32,9 @@ class PDF extends FPDF
 // Función para obtener las atenciones desde la base de datos
 function obtenerAtenciones() {
     $db = conectarDB(); // Establecer la conexión con la base de datos
-    $sql = "SELECT a.id, a.nombre, a.apellido, a.email, a.mensaje, a.captcha, e.titulo AS evento
-            FROM atencion a
-            LEFT JOIN evento e ON a.id_evento = e.id"; // Realizamos un JOIN con la tabla 'evento' para obtener el nombre del evento
+    $sql = "SELECT c.id, c.nombre, c.apellido, c.email, c.mensaje, c.captcha, p.nombre_producto AS evento
+            FROM consulta c
+            LEFT JOIN producto p ON c.id_producto = p.id"; // Realizamos un JOIN con la tabla 'producto' para obtener el nombre del producto
     $result = mysqli_query($db, $sql); // Ejecutar la consulta
 
     if ($result) {
@@ -57,7 +57,7 @@ $atenciones = obtenerAtenciones();
 
 // Cabecera de la tabla
 $pdf->SetFont('Arial', 'B', 12);
-$header = array($pdf->convertxt("ID"), $pdf->convertxt("Nombre"), $pdf->convertxt("Email"), $pdf->convertxt("Evento"), $pdf->convertxt("Mensaje"), $pdf->convertxt("Captcha"));
+$header = array($pdf->convertxt("ID"), $pdf->convertxt("Nombre"), $pdf->convertxt("Email"), $pdf->convertxt("Producto"), $pdf->convertxt("Mensaje"), $pdf->convertxt("Captcha"));
 $widths = array(15, 45, 50, 40, 70, 30);
 
 // Dibujar los encabezados de la tabla

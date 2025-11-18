@@ -41,7 +41,6 @@
                                             <th>Nombre</th>
                                             <th>Apellido</th>
                                             <th>E-mail</th>
-                                            <th>id Evento</th>
                                             <th>Mensaje</th>
                             
                                         </tr>
@@ -63,7 +62,6 @@
                                                 <td> <?php echo $reg['nombre'];?></td>
                                                 <td> <?php echo $reg['apellido'];?></td>
                                                 <td> <?php echo $reg['email'];?></td>
-                                                <td> <?php echo $reg['id_producto'];?></td>
                                                 <td> <?php echo $reg['mensaje'];?></td>
                   
 
