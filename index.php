@@ -301,16 +301,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                                             </div>
                                             <div class="modal-body">
-                                                <?php
-                                                $eventosQuery = "SELECT id, titulo FROM evento";
-                                                $eventosResult = mysqli_query($db, $eventosQuery);
-                                                ?>
                                                 <!-- Formulario de selección de evento -->
                                                 <form action="index.php" method="post">
-                                                    <label>Evento:</label>
+                                                    <label>Producto:</label>
                                                     <select name="id_evento" class="form-control" required>
-                                                        <?php while ($evento = mysqli_fetch_assoc($eventosResult)): ?>
-                                                            <option value="<?php echo $evento['id']; ?>"><?php echo $evento['titulo']; ?></option>
+                                                        <?php 
+                                                        $productosQuery = "SELECT id, nombre_producto as titulo FROM producto";
+                                                        $productosResult = mysqli_query($db, $productosQuery);
+                                                        while ($producto = mysqli_fetch_assoc($productosResult)): 
+                                                        ?>
+                                                            <option value="<?php echo $producto['id']; ?>"><?php echo $producto['titulo']; ?></option>
                                                         <?php endwhile; ?>
                                                     </select>
                                                     
@@ -336,6 +336,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
         </div>
     </div>
+    <!-- Fin del contenido principal -->
 
     <?php
     include "includes/templates/footer.php";

@@ -77,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <tr>
                     <th>Imagen</th>
                     <th>Usuario</th>
-                    <th>Evento</th>
+                    <th>Producto</th>
                     <th>Servicio</th>
                     <th>Cantidad</th>
                     <th>Acciones</th>
