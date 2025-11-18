@@ -45,7 +45,7 @@ $isAdmin = isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin';
             <div class="collapse navbar-collapse justify-content-center">
                 <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a class="nav-link" href="/TicketXPress/Evento.php">PRODUCTOS</a>
+                        <a class="nav-link" href="/TicketXPress/Producto.php">PRODUCTOS</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="/TicketXPress/Atencion.php">ATENCION AL CLIENTE</a>
