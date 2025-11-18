@@ -10,7 +10,7 @@ if (isset($_GET['cod'])) {
     $id = intval($_GET['cod']);
 
     // Consultar los datos actuales del servicio
-    $query = "SELECT * FROM servicios WHERE id = $id";
+    $query = "SELECT * FROM servicio_adicional WHERE id = $id";
     $result = mysqli_query($db, $query);
     $servicio = mysqli_fetch_assoc($result);
 
@@ -43,8 +43,8 @@ if (isset($_GET['cod'])) {
         }
 
         // Actualizar los datos del servicio usando sentencia preparada
-        $query = "UPDATE servicios SET 
-                  servicios_adicionales = ?, 
+        $query = "UPDATE servicio_adicional SET 
+                  servicio = ?, 
                   caracteristicas = ?, 
                   precio = ?, 
                   detalle = ?, 
@@ -101,7 +101,7 @@ if (isset($_GET['cod'])) {
 
                 <div class="form-group">
                     <label>Servicios Adicionales:</label>
-                    <input type="text" name="servicios_adicionales" class="form-control" value="<?php echo htmlspecialchars($servicio['servicios_adicionales']); ?>" required>
+                    <input type="text" name="servicios_adicionales" class="form-control" value="<?php echo htmlspecialchars($servicio['servicio']); ?>" required>
                 </div>
 
                 <div class="form-group">

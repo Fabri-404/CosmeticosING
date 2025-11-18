@@ -48,9 +48,9 @@ incluirTemplate('navbar');
                                     $filter = isset($_POST['filter']) ? mysqli_real_escape_string($db, $_POST['filter']) : '';
 
                                     // Consulta para listar servicios, con filtro si es necesario
-                                    $con_sql = "SELECT * FROM servicios";
+                                    $con_sql = "SELECT * FROM servicio_adicional";
                                     if (!empty($filter)) {
-                                        $con_sql .= " WHERE servicios_adicionales LIKE '%$filter%' OR codigo_evento LIKE '%$filter%'";
+                                        $con_sql .= " WHERE servicio LIKE '%$filter%' OR codigo_producto LIKE '%$filter%'";
                                     }
 
                                     $res = mysqli_query($db, $con_sql);
@@ -65,7 +65,7 @@ incluirTemplate('navbar');
                                                     <a href="delete.php?cod=<?php echo $reg['id']; ?>" class="boton btn btn-danger btn-sm">Eliminar</a>
                                                 </td>
                                                 <td><?php echo $reg['id']; ?></td>
-                                                <td><?php echo $reg['servicios_adicionales']; ?></td>
+                                                <td><?php echo $reg['servicio']; ?></td>
                                                 <td> <img src="imagenes/<?php echo $reg['img']; ?>" width="100" height="100"> </td>
                                                 <td class="text-wrap"><?php echo $reg['caracteristicas']; ?></td>
                                                 <td><?php echo number_format($reg['precio'], 2); ?> USD</td>

@@ -8,8 +8,8 @@ incluirTemplate('navbar');
 // Verificar si se ha pasado un código de servicio
 if (isset($_GET['cod'])) {
     $id = intval($_GET['cod']); // Asegurar que el ID es un número entero
-    // Realizar la consulta a la tabla servicios
-    $query = "SELECT * FROM servicios WHERE id = $id";
+    // Realizar la consulta a la tabla servicio_adicional
+    $query = "SELECT * FROM servicio_adicional WHERE id = $id";
     $result = mysqli_query($db, $query);
     // Recuperar el registro de servicio
     $record = mysqli_fetch_assoc($result);
@@ -52,7 +52,7 @@ if (isset($_GET['cod'])) {
                             <!-- Campo Servicios Adicionales -->
                             <div class="form-group">
                                 <label for="servicios_adicionales">Servicios Adicionales</label>
-                                <input type="text" class="form-control" value="<?php echo $record['servicios_adicionales']; ?>" disabled>
+                                <input type="text" class="form-control" value="<?php echo $record['servicio']; ?>" disabled>
                             </div>
                             <!-- Campo Imagen -->
                             

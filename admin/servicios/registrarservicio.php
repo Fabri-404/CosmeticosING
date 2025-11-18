@@ -31,8 +31,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nombreArchivo = 'servicio_' . uniqid() . '.' . $tipo_im;
 
     // Insertar los datos en la base de datos
-    $insertQuery = "INSERT INTO servicios ( servicios_adicionales, img, caracteristicas, precio, detalle) 
-                    VALUES ( '$servicios_adicionales', '$nombreArchivo', '$caracteristicas', '$precio', '$detalle')";
+    $insertQuery = "INSERT INTO servicio_adicional (servicio, img, caracteristicas, precio, detalle, codigo_producto) 
+                    VALUES ('$servicios_adicionales', '$nombreArchivo', '$caracteristicas', '$precio', '$detalle', 1)";
     $res = mysqli_query($db, $insertQuery);
 
     if ($res) {
