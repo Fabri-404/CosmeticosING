@@ -21,7 +21,7 @@ $isAdmin = isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin';
     <title>Ticket X Press</title>
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="/TicketXPress/build/css/navbar.css?v=1.27">
+    <link rel="stylesheet" href="/TicketXPress/build/css/navbar.css?v=1.28">
     <!-- SweetAlert2 CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 </head>
@@ -32,7 +32,7 @@ $isAdmin = isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin';
         <div class="container-fluid">
             <!-- LOGO A LA IZQUIERDA -->
             <a class="navbar-brand" href="/TicketXPress/index.php">
-                <img src="/TicketXPress/build/img/logo.png" alt="Logo">
+                <img src="/TicketXPress/build/img/logo.png?v=2.0" alt="Logo">
                 <!--  style="height: 80px; width: 180px;" -->
             </a>
 

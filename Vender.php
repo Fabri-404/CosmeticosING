@@ -86,7 +86,7 @@ $res = mysqli_query($db, $con_sql);
     <title>Vender con Ticket X Press</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="/TicketXPress/build/css/vender.css?v=1.4">
+    <link rel="stylesheet" href="/TicketXPress/build/css/vender.css?v=1.5">
 </head>
 
 <body>
@@ -96,8 +96,8 @@ $res = mysqli_query($db, $con_sql);
     <!-- Form Container -->
     <div class="form-container">
         <div class="form-header text-center">
-            <img src="./build/img/logo.png" alt="Your Logo">
-            <h5>¿Organizas un evento? Déjanos tus datos para contactarte.</h5>
+            <img src="/TicketXPress/build/img/logo.png?v=2.0" alt="Your Logo">
+            <h5>¿Quieres vender con Beauty X Care? Déjanos tus datos para contactarte.</h5>
         </div>
         <form method="POST">
             <div class="form-group mb-3">
@@ -110,8 +110,8 @@ $res = mysqli_query($db, $con_sql);
                 <input type="text" name="telefono" class="form-control" placeholder="Teléfono" required>
             </div>
             <div class="form-group mb-3">
-                <label for="evento_mensaje">Mensaje del Evento: <span class="text-danger">*</span></label>
-                <textarea name="evento_mensaje" class="form-control" placeholder="Escribe el mensaje del evento aquí" required></textarea>
+                <label for="evento_mensaje">Detalles del producto: <span class="text-danger">*</span></label>
+                <textarea name="evento_mensaje" class="form-control" placeholder="Escribe el mensaje del producto aquí" required></textarea>
             </div>
             <button type="submit" class="btn btn-primary">Guardar Cambios</button>
             <a href="/TicketXPress/admin/vender/list.php" class="btn btn-secondary">Volver</a>
@@ -123,11 +123,11 @@ $res = mysqli_query($db, $con_sql);
         <div class="modal-dialog modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="venderModalLabel">Vender con Ticket X Press</h5>
+                    <h5 class="modal-title" id="venderModalLabel">Vender con Beauty X Care</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <p>Información y detalles sobre cómo vender con Ticket X Press.</p>
+                    <p>Información y detalles sobre cómo vender con Beauty X Care.</p>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
@@ -175,7 +175,7 @@ $res = mysqli_query($db, $con_sql);
             <br><br><br>
             <p class="mt-3">
                 <strong>Si no obtienes una actualización dentro de las próximas 24-48 horas, no dudes en contactarnos a través de nuestro correo:  
-                <a href="mailto:soporte@ticketxpress.com">soporte@ticketxpress.com</a>
+                <a href="mailto:soporte@ticketxpress.com">beauty@beautyxcare.com</a>
             </p>
         </div>
     </div>
