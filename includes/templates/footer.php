@@ -38,9 +38,9 @@ $isAdmin = isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin';
                 <i class="fas fa-arrow-up"></i>
             </button>
             <ul>
-                <li><a href="/TicketXPress/Evento.php">EVENTOS</a></li>
+                <li><a href="/TicketXPress/Evento.php">PRODUCTOS</a></li>
                 <li><a href="/TicketXPress/Atencion.php">ATENCION AL CLIENTE</a></li>
-                <li><a href="/TicketXPress/Vender.php">VENDE CON T-X-P</a></li>
+                <li><a href="/TicketXPress/Vender.php">VENDE CON B X C</a></li>
                 <li><a href="/TicketXPress/Faq.php">FAQ</a></li>
                 <li><a href="/TicketXPress/Contactanos.php">CONTACTANOS</a></li>
                 <li><a href="/TicketXPress/Carrito.php">CARRITO</a></li>

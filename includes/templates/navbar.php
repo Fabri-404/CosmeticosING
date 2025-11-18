@@ -45,13 +45,13 @@ $isAdmin = isset($_SESSION['rol']) && $_SESSION['rol'] === 'admin';
             <div class="collapse navbar-collapse justify-content-center">
                 <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a class="nav-link" href="/TicketXPress/Evento.php">EVENTOS</a>
+                        <a class="nav-link" href="/TicketXPress/Evento.php">PRODUCTOS</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="/TicketXPress/Atencion.php">ATENCION AL CLIENTE</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/TicketXPress/Vender.php">VENDER CON T-X-P</a>
+                        <a class="nav-link" href="/TicketXPress/Vender.php">VENDER CON B X C</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="/TicketXPress/Faq.php">FAQ</a>

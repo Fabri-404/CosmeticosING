@@ -185,7 +185,7 @@ $res = mysqli_query($db, $con_sql);
                                         <input type="hidden" name="id_evento" value="<?php echo $reg['id']; ?>">
                                         <input type="hidden" name="id_servicio" value="">
                                         <input type="hidden" name="cantidad" value="0">
-                                        <button type="submit" class="btn btn-comprar">Entradas Disponibles</button>
+                                        <button type="submit" class="btn btn-comprar">Productos Disponibles</button>
                                     </form>
 
                                 </div>

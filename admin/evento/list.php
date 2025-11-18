@@ -39,9 +39,8 @@ incluirTemplate('navbar');
                                     <th>Id</th>
                                     <th>Imagen</th>
                                     <th>Titulo</th>
-                                    <th>Ubicacion</th>
-                                    <th>Fecha del evento</th>
-                                    <th>Hora</th>
+                                    <th>Tipo</th>
+                                    <th>Fecha lanzamiento</th>
                                     <th>Precio</th>
                                 </tr>
                             </thead>
@@ -62,7 +61,6 @@ incluirTemplate('navbar');
                                         <td> <?php echo $reg['nombre_producto']; ?></td>
                                         <td> <?php echo $reg['categoria']; ?></td>
                                         <td> <?php echo $reg['fecha_lanzamiento']; ?></td>
-                                        <td> - </td>
                                         <td> <?php echo $reg['precio']; ?></td>
                                     </tr>
                                 <?php

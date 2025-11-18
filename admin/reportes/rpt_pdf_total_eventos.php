@@ -14,7 +14,7 @@ class PDF extends FPDF
     function Header()
     {
         $this->SetFont('Arial', 'B', 12);
-        $this->Cell(0, 10, "Reporte de Eventos", 0, 1, 'C');
+        $this->Cell(0, 10, "Reporte de Productos", 0, 1, 'C');
     }
 
     function Footer()
@@ -25,10 +25,10 @@ class PDF extends FPDF
     }
 }
 
-// Función para obtener los eventos desde la base de datos
+// Función para obtener los productos desde la base de datos
 function obtenerEventos() {
     $db = conectarDB(); // Establecer la conexión con la base de datos
-    $sql = "SELECT * FROM evento"; // Consulta para obtener todos los eventos
+    $sql = "SELECT * FROM producto"; // Consulta para obtener todos los productos
     $result = mysqli_query($db, $sql); // Ejecutar la consulta
 
     // Comprobar si la consulta devolvió resultados
@@ -49,8 +49,8 @@ $pdf->AddPage();
 
 // Cabecera de la tabla
 $pdf->SetFont('Arial', 'B', 12);
-$header = array($pdf->convertxt("ID"), $pdf->convertxt("Título"), $pdf->convertxt("Ubicación"), $pdf->convertxt("Fecha"), $pdf->convertxt("Hora"), $pdf->convertxt("Precio"));
-$widths = array(10, 50, 50, 30, 30, 30);
+$header = array($pdf->convertxt("ID"), $pdf->convertxt("Imagen"), $pdf->convertxt("Producto"), $pdf->convertxt("Categoría"), $pdf->convertxt("Fecha Lanzamiento"), $pdf->convertxt("Precio"));
+$widths = array(10, 30, 50, 40, 30, 30);
 
 for ($i = 0; $i < count($header); $i++) {
     $pdf->Cell($widths[$i], 7, $header[$i], 1);
@@ -64,16 +64,30 @@ $eventos = obtenerEventos();
 $pdf->SetFont('Arial', '', 10);
 if (!empty($eventos)) {
     foreach ($eventos as $evento) {
-        $pdf->Cell($widths[0], 6, $pdf->convertxt($evento['id']), 1);
-        $pdf->Cell($widths[1], 6, $pdf->convertxt($evento['titulo']), 1);
-        $pdf->Cell($widths[2], 6, $pdf->convertxt($evento['ubicacion']), 1);
-        $pdf->Cell($widths[3], 6, $pdf->convertxt($evento['fecha_evento']), 1);
-        $pdf->Cell($widths[4], 6, $pdf->convertxt($evento['hora']), 1);
-        $pdf->Cell($widths[5], 6, $pdf->convertxt(number_format($evento['precio'], 2)), 1);
+        // Guardar posición Y actual
+        $yInicio = $pdf->GetY();
+        
+        // ID
+        $pdf->Cell($widths[0], 20, $pdf->convertxt($evento['id']), 1);
+        
+        // Imagen
+        $imagePath = '../evento/imagenes/' . $evento['imagen'];
+        if (file_exists($imagePath)) {
+            $pdf->Cell($widths[1], 20, '', 1); // Espacio para la imagen
+            $pdf->Image($imagePath, $pdf->GetX() - $widths[1] + 2, $yInicio + 2, $widths[1] - 4, 16);
+        } else {
+            $pdf->Cell($widths[1], 20, 'Sin imagen', 1, 0, 'C');
+        }
+        
+        // Resto de datos
+        $pdf->Cell($widths[2], 20, $pdf->convertxt($evento['nombre_producto']), 1);
+        $pdf->Cell($widths[3], 20, $pdf->convertxt($evento['categoria']), 1);
+        $pdf->Cell($widths[4], 20, $pdf->convertxt($evento['fecha_lanzamiento']), 1);
+        $pdf->Cell($widths[5], 20, $pdf->convertxt(number_format($evento['precio'], 2)), 1);
         $pdf->Ln();
     }
 } else {
-    $pdf->Cell(0, 10, 'No hay eventos disponibles', 0, 1, 'C');
+    $pdf->Cell(0, 10, 'No hay productos disponibles', 0, 1, 'C');
 }
 
 // Generar el archivo PDF

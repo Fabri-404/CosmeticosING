@@ -17,11 +17,11 @@ include "../includes/templates/navbar.php";
     <div class="container">
         <div class="adminbotones">
             <div class="buttonGroup">
-                <button onclick="location.href='/TicketXPress/admin/evento/list.php'">EVENTOS</button>
+                <button onclick="location.href='/TicketXPress/admin/evento/list.php'">PRODUCTOS</button>
                 <button onclick="location.href='/TicketXPress/admin/atencion/list.php'">ATENCION</button>
                 <button onclick="location.href='/TicketXPress/admin/servicios/list.php'">SERVICIOS</button>
                 <button onclick="location.href='/TicketXPress/admin/vender/list.php'">VENDER</button>
-                <button onclick="location.href='/TicketXPress/admin/usuarios/list.php'">USUARIOS</button>
+                <button onclick="location.href='/TicketXPress/admin/usuarios/list.php'">CLIENTES</button>
                 <button onclick="location.href='/TicketXPress/admin/carrito/list.php'">CARRITO</button>
             </div>
         </div>
