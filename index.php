@@ -244,7 +244,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="row row-cols-1 row-cols-md-2 g-4">
                 <?php
                 // Consulta para obtener los servicios
-                $query = "SELECT * FROM servicios";
+                $query = "SELECT * FROM servicio_adicional";
                 $res = mysqli_query($db, $query);
 
                 // Generar dinámicamente las tarjetas de servicios
@@ -252,10 +252,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ?>
                     <div class="col">
                         <div class="card">
-                            <img src="/TicketXPress/admin/servicios/imagenes/<?php echo $servicio['img']; ?>" class="card-img-top" alt="<?php echo $servicio['servicios_adicionales']; ?>">
+                            <img src="/TicketXPress/admin/servicios/imagenes/<?php echo $servicio['img']; ?>" class="card-img-top" alt="<?php echo $servicio['servicio']; ?>">
 
                             <div class="card-body">
-                                <h5 class="card-title"><?php echo $servicio['servicios_adicionales']; ?></h5>
+                                <h5 class="card-title"><?php echo $servicio['servicio']; ?></h5>
 
                                 <!-- Botón para abrir el modal "Mas Información" -->
                                 <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalServicio<?php echo $servicio['id']; ?>">
@@ -268,7 +268,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                         <div class="modal-content">
                                             <div class="modal-header">
                                                 <h1 class="modal-title fs-5 black-text" id="modalServicioLabel<?php echo $servicio['id']; ?>">
-                                                    <?php echo $servicio['servicios_adicionales']; ?>
+                                                    <?php echo $servicio['servicio']; ?>
                                                 </h1>
                                                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                                             </div>
