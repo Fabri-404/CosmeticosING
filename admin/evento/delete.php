@@ -114,20 +114,14 @@ if (isset($_GET['cod'])) {
 
                             <!-- Ubicación -->
                             <div class="form-group">
-                                <label for="ubicacion">Ubicación</label>
+                                <label for="ubicacion">Tipo</label>
                                 <input type="text" class="form-control" name="ubicacion" required value="<?php echo $record['categoria']; ?>" disabled>
                             </div>
 
                             <!-- Fecha del Evento -->
                             <div class="form-group">
-                                <label for="fecha_evento">Fecha del Evento</label>
+                                <label for="fecha_evento">Fecha de lanzamiento</label>
                                 <input type="date" class="form-control" name="fecha_evento" required value="<?php echo $record['fecha_lanzamiento']; ?>" disabled>
-                            </div>
-
-                            <!-- Hora del Evento -->
-                            <div class="form-group">
-                                <label for="hora">Hora</label>
-                                <input type="time" class="form-control" name="hora" required value="" disabled>
                             </div>
 
                             <!-- Imagen -->

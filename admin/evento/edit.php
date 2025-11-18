@@ -103,16 +103,12 @@ if (isset($_GET['cod'])) {
                     <input type="text" name="titulo" class="form-control" value="<?php echo $reg['nombre_producto']; ?>">
                 </div>
                 <div class="form-group">
-                    <label>Ubicación</label>
+                    <label>Tipo</label>
                     <input type="text" name="ubicacion" class="form-control" value="<?php echo $reg['categoria']; ?>">
                 </div>
                 <div class="form-group">
-                    <label>Fecha del Evento</label>
+                    <label>Fecha de lanzamiento</label>
                     <input type="date" name="fecha_evento" class="form-control" value="<?php echo $reg['fecha_lanzamiento']; ?>">
-                </div>
-                <div class="form-group">
-                    <label>Hora</label>
-                    <input type="time" name="hora" class="form-control" value="" disabled>
                 </div>
                 <div class="form-group">
                     <label>Precio</label>

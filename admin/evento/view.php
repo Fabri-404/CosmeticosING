@@ -54,18 +54,13 @@ if (isset($_GET['cod'])) {
                                 <input type="text" class="form-control" name="titulo" value="<?php echo htmlspecialchars($reg['nombre_producto']); ?>" disabled>
                             </div>
                             <div class="form-group">
-                                <label for="ubicacion">Ubicaion</label>
+                                <label for="ubicacion">Tipo</label>
                                 <input type="text" class="form-control" name="ubicacion" value="<?php echo htmlspecialchars($reg['categoria']); ?>" disabled>
                             </div>
                             
                             <div class="form-group">
-                                <label for="fecha_evento">Fecha del evento</label>
+                                <label for="fecha_evento">Fecha de lanzamiento</label>
                                 <input type="text" class="form-control" name="fecha_evento" value="<?php echo htmlspecialchars($reg['fecha_lanzamiento']); ?>" disabled>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="hora">Hora</label>
-                                <input type="text" class="form-control" name="hora" value="-" disabled>
                             </div>
                             
                             <div class="form-group">

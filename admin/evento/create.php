@@ -50,20 +50,14 @@ incluirTemplate('navbar');
 
                         <!-- Ubicación -->
                         <div class="form-group">
-                           <label for="ub">Ubicación</label>
+                           <label for="ub">Tipo</label>
                            <input type="text" name="ub" class="form-control" id="ub" placeholder="Ingrese la ubicación del evento" required>
                         </div>
 
                         <!-- Fecha del Evento -->
                         <div class="form-group">
-                           <label for="fecha_evento">Fecha del Evento</label>
+                           <label for="fecha_evento">Fecha de lanzamiento</label>
                            <input type="date" name="fecha_evento" class="form-control" id="fecha_evento" required>
-                        </div>
-
-                        <!-- Hora del Evento -->
-                        <div class="form-group">
-                           <label for="hora">Hora</label>
-                           <input type="time" name="hora" class="form-control" id="hora" required>
                         </div>
                      </fieldset>
 
