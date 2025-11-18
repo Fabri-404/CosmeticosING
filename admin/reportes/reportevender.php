@@ -14,7 +14,7 @@ class PDF extends FPDF
     function Header()
     {
         $this->SetFont('Arial', 'B', 12);
-        $this->Cell(0, 10, "Reporte de Ventas de Eventos", 0, 1, 'C');
+        $this->Cell(0, 10, "Reporte de Proveedores", 0, 1, 'C');
     }
 
     function Footer()
@@ -25,10 +25,10 @@ class PDF extends FPDF
     }
 }
 
-// Función para obtener los datos de la tabla `vender`
+// Función para obtener los datos de la tabla `proveedor`
 function obtenerVentas() {
     $db = conectarDB(); // Establecer la conexión con la base de datos
-    $sql = "SELECT id, organizador, email, telefono, id_evento, evento_mensaje FROM vender"; // Consulta para obtener todos los registros
+    $sql = "SELECT id, nombre_proveedor, email, telefono, id_producto, mensaje_producto FROM proveedor"; // Consulta para obtener todos los registros
     $result = mysqli_query($db, $sql); // Ejecutar la consulta
 
     // Comprobar si la consulta devolvió resultados
@@ -49,7 +49,7 @@ $pdf->AddPage();
 
 // Cabecera de la tabla
 $pdf->SetFont('Arial', 'B', 12);
-$header = array($pdf->convertxt("ID"), $pdf->convertxt("Organizador"), $pdf->convertxt("Email"), $pdf->convertxt("Teléfono"), $pdf->convertxt("ID Evento"), $pdf->convertxt("Mensaje"));
+$header = array($pdf->convertxt("ID"), $pdf->convertxt("Proveedor"), $pdf->convertxt("Email"), $pdf->convertxt("Teléfono"), $pdf->convertxt("ID Producto"), $pdf->convertxt("Mensaje"));
 $widths = array(15, 40, 60, 30, 25, 50);
 
 for ($i = 0; $i < count($header); $i++) {
@@ -65,15 +65,15 @@ $pdf->SetFont('Arial', '', 10);
 if (!empty($ventas)) {
     foreach ($ventas as $venta) {
         $pdf->Cell($widths[0], 6, $pdf->convertxt($venta['id']), 1);
-        $pdf->Cell($widths[1], 6, $pdf->convertxt($venta['organizador']), 1);
+        $pdf->Cell($widths[1], 6, $pdf->convertxt($venta['nombre_proveedor']), 1);
         $pdf->Cell($widths[2], 6, $pdf->convertxt($venta['email']), 1);
         $pdf->Cell($widths[3], 6, $pdf->convertxt($venta['telefono']), 1);
-        $pdf->Cell($widths[4], 6, $pdf->convertxt($venta['id_evento']), 1);
-        $pdf->MultiCell($widths[5], 6, $pdf->convertxt($venta['evento_mensaje']), 1);
+        $pdf->Cell($widths[4], 6, $pdf->convertxt($venta['id_producto']), 1);
+        $pdf->MultiCell($widths[5], 6, $pdf->convertxt($venta['mensaje_producto']), 1);
         $pdf->Ln();
     }
 } else {
-    $pdf->Cell(0, 10, 'No hay ventas registradas', 0, 1, 'C');
+    $pdf->Cell(0, 10, 'No hay proveedores registrados', 0, 1, 'C');
 }
 
 // Generar el archivo PDF

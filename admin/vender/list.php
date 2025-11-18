@@ -58,7 +58,7 @@ incluirTemplate('navbar');
                                         <th>Organizador</th>
                                         <th>Email</th>
                                         <th>Teléfono</th>
-                                        <th>Evento Mensaje</th>
+                                        <th>Cosmetico Mensaje</th>
                                         <th>Fecha</th> <!-- Nueva columna para la fecha -->
                                         <th>Estado</th>
                                         <th>Acción</th>

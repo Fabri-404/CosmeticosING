@@ -68,7 +68,7 @@ if (isset($_GET['cod'])) {
 
 <div class="tablas">
 <section class="col-sm-6">
-    <h1>Editar Ticket</h1>
+    <h1>Editar Producto</h1>
 </section>
 <section class="content">
     <div class="card">
@@ -81,7 +81,7 @@ if (isset($_GET['cod'])) {
                 </div>
                 
                 <div class="form-group">
-                    <label>Mensaje del Evento:</label>
+                    <label>Mensaje del Producto:</label>
                     <textarea name="evento_mensaje" class="form-control" required><?php echo htmlspecialchars($TicketXPress['mensaje_producto']); ?></textarea>
                 </div>
 <br>

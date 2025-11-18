@@ -59,7 +59,7 @@ if (isset($_GET['cod'])) {
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    <h1>Eliminar Ticket Vendido</h1>
+                    <h1>Eliminar Producto Vendido</h1>
                 </div>
             </div>
         </div>
@@ -71,7 +71,7 @@ if (isset($_GET['cod'])) {
                 <div class="col-12">
                     <div class="card card-primary">
                         <div class="card-header">
-                            <h3 class="card-title">Eliminar Ticket</h3>
+                            <h3 class="card-title">Eliminar Producto</h3>
                         </div>
                         <form action="" method="post">
                             <div class="card-body">
@@ -93,7 +93,7 @@ if (isset($_GET['cod'])) {
                             </div>
                                 
                                 <div class="form-group">
-                                    <label for="evento_mensaje">Mensaje del Evento</label>
+                                    <label for="evento_mensaje">Mensaje del Producto</label>
                                     <textarea class="form-control" disabled><?php echo $record['evento_mensaje']; ?></textarea>
                                 </div>
                             </div>
