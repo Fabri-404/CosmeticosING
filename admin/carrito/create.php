@@ -4,14 +4,14 @@ $db = conectarDB();
 require '../../includes/funciones.php';
 incluirTemplate('navbar');
 
-// Consultar eventos, servicios y usuarios disponibles para seleccionar en el formulario
-$usuariosQuery = "SELECT id, nombre FROM usuario";
+// Consultar productos, servicios y clientes disponibles para seleccionar en el formulario
+$usuariosQuery = "SELECT id, nombre FROM cliente";
 $usuariosResult = mysqli_query($db, $usuariosQuery);
 
-$eventosQuery = "SELECT id, titulo FROM evento";
+$eventosQuery = "SELECT id, nombre_producto as titulo FROM producto";
 $eventosResult = mysqli_query($db, $eventosQuery);
 
-$serviciosQuery = "SELECT id, servicios_adicionales FROM servicios";
+$serviciosQuery = "SELECT id, servicio as servicios_adicionales FROM servicio_adicional";
 $serviciosResult = mysqli_query($db, $serviciosQuery);
 
 ?>

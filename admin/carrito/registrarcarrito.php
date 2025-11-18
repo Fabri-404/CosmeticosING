@@ -12,7 +12,7 @@ if ($_POST) {
 
     // Insertar los datos en la tabla "carrito"
     $insertQuery = "
-        INSERT INTO carrito (id_usuario, id_evento, id_servicio, cantidad)
+        INSERT INTO carrito (id_cliente, id_producto, id_servicio, cantidad)
         VALUES ($id_usuario, $id_evento, $id_servicio, $cantidad)
     ";
 

@@ -10,14 +10,14 @@ if (isset($_GET['cod'])) {
     // Obtener el ID del carrito
     $id = intval($_GET['cod']);
 
-    // Consulta para obtener los detalles del carrito, usuario, evento y servicio
+    // Consulta para obtener los detalles del carrito, cliente, producto y servicio
     $query = "
-        SELECT c.id, u.nombre AS usuario, e.titulo AS evento, e.imagen AS evento_imagen, 
-               s.servicios_adicionales AS servicio, s.img AS servicio_imagen, c.cantidad
+        SELECT c.id, u.nombre AS usuario, e.nombre_producto AS evento, e.imagen AS evento_imagen, 
+               s.servicio AS servicio, s.img AS servicio_imagen, c.cantidad
         FROM carrito c
-        JOIN usuario u ON c.id_usuario = u.id
-        JOIN evento e ON c.id_evento = e.id
-        LEFT JOIN servicios s ON c.id_servicio = s.id
+        JOIN cliente u ON c.id_cliente = u.id
+        JOIN producto e ON c.id_producto = e.id
+        LEFT JOIN servicio_adicional s ON c.id_servicio = s.id
         WHERE c.id = $id";
 
     // Ejecutar la consulta
@@ -70,7 +70,7 @@ if (isset($_GET['cod'])) {
     <label for="evento_imagen">Imagen del Evento</label><br>
     <?php 
     if ($record['evento_imagen']) { ?>
-        <img src="/TicketXPress/admin/evento/imagenes/<?php echo $record['evento_imagen']; ?>" alt="Imagen del Evento" class="img-fluid" style="max-width: 300px;">
+        <img src="/TicketXPress/admin/evento/imagenes/<?php echo $record['evento_imagen']; ?>" alt="Imagen del Producto" class="img-fluid" style="max-width: 300px;">
     <?php } else { ?>
         <p>No hay imagen disponible para este evento.</p>
     <?php } ?>

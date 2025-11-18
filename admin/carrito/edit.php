@@ -20,8 +20,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Actualizar el carrito en la base de datos
     $updateQuery = "UPDATE carrito SET 
-                    id_usuario = '$id_usuario', 
-                    id_evento = '$id_evento', 
+                    id_cliente = '$id_usuario', 
+                    id_producto = '$id_evento', 
                     id_servicio = " . ($id_servicio ? "'$id_servicio'" : "NULL") . ", 
                     cantidad = '$cantidad' 
                     WHERE id = $id";
@@ -68,14 +68,14 @@ if (isset($_GET['cod'])) {
         die("Carrito no encontrado.");
     }
 
-    // Consultar los usuarios, eventos y servicios para el formulario
-    $usuariosQuery = "SELECT id, nombre FROM usuario";
+    // Consultar los clientes, productos y servicios para el formulario
+    $usuariosQuery = "SELECT id, nombre FROM cliente";
     $usuariosResult = mysqli_query($db, $usuariosQuery);
 
-    $eventosQuery = "SELECT id, titulo FROM evento";
+    $eventosQuery = "SELECT id, nombre_producto as titulo FROM producto";
     $eventosResult = mysqli_query($db, $eventosQuery);
 
-    $serviciosQuery = "SELECT id, servicios_adicionales FROM servicios";
+    $serviciosQuery = "SELECT id, servicio as servicios_adicionales FROM servicio_adicional";
     $serviciosResult = mysqli_query($db, $serviciosQuery);
 } else {
     die("ID de carrito no proporcionado.");
@@ -101,7 +101,7 @@ if (isset($_GET['cod'])) {
                     <label>Usuario:</label>
                     <select name="id_usuario" class="form-control" required>
                         <?php while($usuario = mysqli_fetch_assoc($usuariosResult)): ?>
-                            <option value="<?php echo $usuario['id']; ?>" <?php echo ($usuario['id'] == $carrito['id_usuario']) ? 'selected' : ''; ?>>
+                            <option value="<?php echo $usuario['id']; ?>" <?php echo ($usuario['id'] == $carrito['id_cliente']) ? 'selected' : ''; ?>>
                                 <?php echo $usuario['nombre']; ?>
                             </option>
                         <?php endwhile; ?>
@@ -113,7 +113,7 @@ if (isset($_GET['cod'])) {
                     <label>Evento:</label>
                     <select name="id_evento" class="form-control" required>
                         <?php while($evento = mysqli_fetch_assoc($eventosResult)): ?>
-                            <option value="<?php echo $evento['id']; ?>" <?php echo ($evento['id'] == $carrito['id_evento']) ? 'selected' : ''; ?>>
+                            <option value="<?php echo $evento['id']; ?>" <?php echo ($evento['id'] == $carrito['id_producto']) ? 'selected' : ''; ?>>
                                 <?php echo $evento['titulo']; ?>
                             </option>
                         <?php endwhile; ?>

@@ -11,11 +11,11 @@ if (isset($_GET['cod'])) {
     
     // Consulta para obtener los datos del carrito, usando LEFT JOIN
     $query = "
-        SELECT c.id, u.nombre AS usuario, e.titulo AS evento, s.servicios_adicionales AS servicio, c.cantidad
+        SELECT c.id, u.nombre AS usuario, e.nombre_producto AS evento, s.servicio AS servicio, c.cantidad
         FROM carrito c
-        LEFT JOIN usuario u ON c.id_usuario = u.id
-        LEFT JOIN evento e ON c.id_evento = e.id
-        LEFT JOIN servicios s ON c.id_servicio = s.id
+        LEFT JOIN cliente u ON c.id_cliente = u.id
+        LEFT JOIN producto e ON c.id_producto = e.id
+        LEFT JOIN servicio_adicional s ON c.id_servicio = s.id
         WHERE c.id = $id
     ";
     $result = mysqli_query($db, $query);

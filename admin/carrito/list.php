@@ -60,12 +60,12 @@ if (!$db) {
                                     <?php
                                     // Consulta con LEFT JOIN para permitir registros sin servicio
                                     $con_sql = '
-                                        SELECT c.id, u.nombre AS usuario, e.titulo AS evento, 
-                                                s.servicios_adicionales AS servicio, c.cantidad
+                                        SELECT c.id, u.nombre AS usuario, e.nombre_producto AS evento, 
+                                                s.servicio AS servicio, c.cantidad
                                         FROM carrito c
-                                        JOIN usuario u ON c.id_usuario = u.id
-                                        JOIN evento e ON c.id_evento = e.id
-                                        LEFT JOIN servicios s ON c.id_servicio = s.id';  // Cambié INNER JOIN a LEFT JOIN
+                                        JOIN cliente u ON c.id_cliente = u.id
+                                        JOIN producto e ON c.id_producto = e.id
+                                        LEFT JOIN servicio_adicional s ON c.id_servicio = s.id';  // Cambié INNER JOIN a LEFT JOIN
                                     
                                     // Ejecutar la consulta
                                     $res = mysqli_query($db, $con_sql);
