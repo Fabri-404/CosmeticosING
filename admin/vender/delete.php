@@ -8,10 +8,9 @@ incluirTemplate('navbar');
 // Verifica si el parámetro "cod" existe en la URL y es un ID válido
 if (isset($_GET['cod'])) {
     $id = intval($_GET['cod']); // Convierte el valor a un entero para evitar inyecciones SQL
-    $query = "SELECT v.id, v.telefono, v.evento_mensaje, v.estado, v.fecha, u.nombre, u.apellido, u.email 
-              FROM vender v 
-              JOIN usuario u ON v.id_usuario = u.id
-              WHERE v.id = $id";
+    $query = "SELECT id, nombre_proveedor as nombre, '' as apellido, email, telefono, mensaje_producto as evento_mensaje 
+              FROM proveedor 
+              WHERE id = $id";
     $result = mysqli_query($db, $query);
     $record = mysqli_fetch_assoc($result);
 
@@ -23,7 +22,7 @@ if (isset($_GET['cod'])) {
     // Ejecuta la eliminación si se envía el formulario (método POST)
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Eliminar el registro de la base de datos
-        $deleteQuery = "DELETE FROM vender WHERE id = $id";
+        $deleteQuery = "DELETE FROM proveedor WHERE id = $id";
         $deleteResult = mysqli_query($db, $deleteQuery);
 
         if ($deleteResult) {

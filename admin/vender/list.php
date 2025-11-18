@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['id']) && isset($_POST[
     // Asegurarse de que el estado es válido
     if ($estado == 'aceptado' || $estado == 'rechazado') {
         // Consulta para actualizar el estado en la base de datos
-        $query = "UPDATE vender SET estado = '$estado' WHERE id = $id";
+        $query = "UPDATE proveedor SET estado = '$estado' WHERE id = $id";
         $result = mysqli_query($db, $query);
 
         if ($result) {
@@ -66,10 +66,9 @@ incluirTemplate('navbar');
                                 </thead>
                                 <tbody>
                                     <?php
-                                    // Consulta para obtener los datos de la tabla 'vender' y los datos de 'usuario'
-                                    $con_sql = "SELECT v.id, v.telefono, v.evento_mensaje, v.estado, v.fecha, u.nombre, u.apellido, u.email 
-                                                FROM vender v 
-                                                JOIN usuario u ON v.id_usuario = u.id";
+                                    // Consulta para obtener los datos de la tabla 'proveedor'
+                                    $con_sql = "SELECT id, nombre_proveedor as nombre, '' as apellido, email, telefono, mensaje_producto as evento_mensaje, id_producto 
+                                                FROM proveedor";
                                     $res = mysqli_query($db, $con_sql);
                                     while ($reg = $res->fetch_assoc()) {
                                     ?>
@@ -84,8 +83,8 @@ incluirTemplate('navbar');
                                             <td><?php echo $reg['email']; ?></td>
                                             <td><?php echo $reg['telefono']; ?></td>
                                             <td><?php echo $reg['evento_mensaje']; ?></td>
-                                            <td><?php echo date('Y-m-d H:i:s', strtotime($reg['fecha'])); ?> <!-- Formato de fecha --> </td>
-                                            <td id="estado-<?php echo $reg['id']; ?>"> <?php echo $reg['estado']; ?> </td>
+                                            <td> - </td>
+                                            <td> - </td>
                                             <td>
                                                 <button class="btn btn-success btn-sm" onclick="cambiarEstado(<?php echo $reg['id']; ?>, 'aceptado')">Aceptar</button>
                                                 <button class="btn btn-danger btn-sm" onclick="cambiarEstado(<?php echo $reg['id']; ?>, 'rechazado')">Rechazar</button>

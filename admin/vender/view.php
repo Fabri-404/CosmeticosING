@@ -6,10 +6,9 @@ $db = conectarDB();
 incluirTemplate('navbar');
 if (isset($_GET['cod'])) {
     $id = intval($_GET['cod']);  // Convertir a entero para evitar inyecciones SQL
-    $query = "SELECT v.id, v.telefono, v.evento_mensaje, v.estado, v.fecha, u.nombre, u.apellido, u.email 
-              FROM vender v 
-              JOIN usuario u ON v.id_usuario = u.id
-              WHERE v.id = $id";  // Aquí se filtra por el id del ticket
+    $query = "SELECT id, nombre_proveedor as nombre, '' as apellido, email, telefono, mensaje_producto as evento_mensaje 
+              FROM proveedor 
+              WHERE id = $id";
     $result = mysqli_query($db, $query);
     $record = mysqli_fetch_assoc($result);
 
@@ -59,10 +58,6 @@ if (isset($_GET['cod'])) {
                             <div class="form-group">
                                 <label for="evento_mensaje">Mensaje del Evento</label>
                                 <textarea class="form-control" disabled><?php echo $record['evento_mensaje']; ?></textarea>
-                            </div>
-                            <div class="form-group">
-                                <label for="estado">Estado</label>
-                                <input type="text" class="form-control" value="<?php echo $record['estado']; ?>" disabled>
                             </div>
                         </div>
                         <div class="card-footer">

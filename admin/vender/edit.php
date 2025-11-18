@@ -12,7 +12,7 @@ incluirTemplate('navbar');
 // Verifica si el parámetro "cod" existe en la URL y es un ID válido
 if (isset($_GET['cod'])) {
     $id = intval($_GET['cod']); // Convierte el valor a un entero para evitar inyecciones SQL
-    $query = "SELECT * FROM vender WHERE id = $id";
+    $query = "SELECT * FROM proveedor WHERE id = $id";
     $result = mysqli_query($db, $query);
     $TicketXPress = mysqli_fetch_assoc($result);
 
@@ -30,11 +30,9 @@ if (isset($_GET['cod'])) {
         $fecha = mysqli_real_escape_string($db, $_POST['fecha']); // Formato datetime
 
         // Actualización de los campos existentes en la base de datos
-        $updateQuery = "UPDATE vender SET 
+        $updateQuery = "UPDATE proveedor SET 
             telefono = '$telefono', 
-            evento_mensaje = '$evento_mensaje', 
-            estado = '$estado', 
-            fecha = '$fecha' 
+            mensaje_producto = '$evento_mensaje' 
             WHERE id = $id";
         
         $updateResult = mysqli_query($db, $updateQuery);
@@ -84,23 +82,7 @@ if (isset($_GET['cod'])) {
                 
                 <div class="form-group">
                     <label>Mensaje del Evento:</label>
-                    <textarea name="evento_mensaje" class="form-control" required><?php echo htmlspecialchars($TicketXPress['evento_mensaje']); ?></textarea>
-                </div>
-
-                <!-- Campo para editar el estado -->
-                <div class="form-group">
-                    <label>Estado:</label>
-                    <select name="estado" class="form-control" required>
-                        <option value="enviado" <?php echo ($TicketXPress['estado'] == 'enviado') ? 'selected' : ''; ?>>Enviado</option>
-                        <option value="aceptado" <?php echo ($TicketXPress['estado'] == 'aceptado') ? 'selected' : ''; ?>>Aceptado</option>
-                        <option value="rechazado" <?php echo ($TicketXPress['estado'] == 'rechazado') ? 'selected' : ''; ?>>Rechazado</option>
-                    </select>
-                </div>
-
-                <!-- Campo para editar la fecha -->
-                <div class="form-group">
-                    <label>Fecha:</label>
-                    <input type="datetime-local" name="fecha" class="form-control" value="<?php echo date('Y-m-d\TH:i', strtotime($TicketXPress['fecha'])); ?>" required>
+                    <textarea name="evento_mensaje" class="form-control" required><?php echo htmlspecialchars($TicketXPress['mensaje_producto']); ?></textarea>
                 </div>
 <br>
                 <button type="submit" class="btn btn-primary">Guardar Cambios</button>
