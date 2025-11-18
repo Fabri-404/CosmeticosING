@@ -3,10 +3,14 @@ require 'includes/funciones.php';
 incluirTemplate('navbar');
 
 // Verificar que el usuario esté logeado
-if (!isset($_SESSION['id_usuario'])) {
+if (!isset($_SESSION['id_usuario']) && !isset($_SESSION['id_cliente'])) {
     // Redirigir a la página de login
     header('Location: /TicketXPress/Log.php');
     exit;
+}
+// Compatibilidad: usar id_cliente si existe
+if (!isset($_SESSION['id_usuario']) && isset($_SESSION['id_cliente'])) {
+    $_SESSION['id_usuario'] = $_SESSION['id_cliente'];
 }
 // Conectar a la base de datos
 require 'includes/config/database.php';
@@ -19,8 +23,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id_servicio = empty($_POST['id_servicio']) ? null : intval($_POST['id_servicio']);
     $cantidad = $_POST['cantidad'] ?? 0;
 
-    // Validar si el evento ya existe en el carrito del usuario
-    $sqlCheck = "SELECT id FROM carrito WHERE id_usuario = ? AND id_evento = ?";
+    // Validar si el producto ya existe en el carrito del usuario
+    $sqlCheck = "SELECT id FROM carrito WHERE id_cliente = ? AND id_producto = ?";
     $stmtCheck = $db->prepare($sqlCheck);
     $stmtCheck->bind_param("ii", $id_usuario, $id_evento);
     $stmtCheck->execute();
@@ -45,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // Si no existe, insertar un nuevo registro en la tabla carrito
-    $sqlInsert = "INSERT INTO carrito (id_usuario, id_evento, id_servicio, cantidad) VALUES (?, ?, ?, ?)";
+    $sqlInsert = "INSERT INTO carrito (id_cliente, id_producto, id_servicio, cantidad) VALUES (?, ?, ?, ?)";
     $stmtInsert = $db->prepare($sqlInsert);
     $stmtInsert->bind_param("iiii", $id_usuario, $id_evento, $id_servicio, $cantidad);
 
@@ -83,8 +87,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmtInsert->close();
 }
 
-// Obtener los eventos de la base de datos
-$con_sql = "SELECT * FROM evento";
+// Obtener los productos de la base de datos
+$con_sql = "SELECT id, nombre_producto as titulo, imagen, categoria as ubicacion, fecha_lanzamiento as fecha_evento, precio FROM producto";
 $res = mysqli_query($db, $con_sql);
 ?>
 
@@ -173,7 +177,7 @@ $res = mysqli_query($db, $con_sql);
                                     <p class="card-text">
                                         <i class="fas fa-map-marker-alt"></i> <?php echo $reg['ubicacion']; ?><br>
                                         <i class="fas fa-calendar-alt"></i> <?php echo date('d M, Y', strtotime($reg['fecha_evento'])); ?><br>
-                                        <i class="fas fa-clock"></i> <?php echo date('H:i', strtotime($reg['hora'])); ?><br>
+                                        <i class="fas fa-clock"></i> -<br>
                                         Bs <?php echo number_format($reg['precio'], 2, ',', '.'); ?>
                                     </p>
 
