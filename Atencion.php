@@ -72,24 +72,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
 
     <div class="recovery-text">
-        <h1>- - - ATENCION AL CLIENTE - - - </h1>
-        <p>
-            Es probable que tus dudas se resuelvan consultando bien la información sobre el evento que hay en la web,
-            bien en la sección de Preguntas Frecuentes que encontrarás en el menú superior/inferior.
-        </p>
-        <p>
-            Si no encuentras tus entradas, revisa lo que hemos contado arriba acerca de la recuperación de las mismas.
-        </p>
-        <p>
-            Si aun así, necesitas consultarnos cualquier otra cosa, rellena el formulario o escríbenos directamente a
-            <a href="mailto:compras@ticketxpress.bo" class="email">compras@ticketxpress.bo</a>.
-        </p>
-        <p>
-            ¡Te responderemos enseguida!
-        </p>
-        <p>
-            Muchas gracias.
-        </p>
+        <h1>- - - ATENCIÓN AL CLIENTE - - - </h1>
+<p>
+    Es probable que tus dudas se resuelvan revisando la información detallada sobre nuestros productos disponible en la web,
+    o consultando la sección de Preguntas Frecuentes que encontrarás en el menú superior/inferior.
+</p>
+<p>
+    Si no encuentras tu pedido o tienes algún inconveniente con el proceso de compra, revisa lo que hemos explicado arriba acerca del seguimiento y recuperación del mismo.
+</p>
+<p>
+    Si aun así necesitas consultarnos cualquier otra cosa, rellena el formulario o escríbenos directamente a
+    <a href="mailto:contacto@beautyxcare.bo" class="email">contacto@beautyxcare.bo</a>.
+</p>
+<p>
+    ¡Te responderemos enseguida!
+</p>
+<p>
+    Muchas gracias.
+</p>
+
 
         <!-- Texto cursivo y centrado -->
         <h2 class="text-center obligatorio-text"><em>Todos los campos son obligatorios</em></h2>
@@ -107,21 +108,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <!-- Campo: Email -->
             <div class="form-group mb-3">
                 <input type="email" name="email" class="form-control" placeholder="Email" required>
-            </div>
-            <!-- Campo: Seleccione un Evento -->
-            <div class="form-group mb-3">
-                <select name="id_evento" id="id_evento" class="form-control" required>
-                    <?php
-                    $con_sql = "select * from evento";
-                    $res = mysqli_query($db, $con_sql);
-                    while ($reg = $res->fetch_assoc()) {
-                    ?>
-                        <option value="<?php echo $reg['id'] ?>"><?php echo $reg['titulo'] . " " . $reg['ubicacion'] . " " . $reg['precio'] ?></option>
-
-                    <?php
-                    }
-                    ?>
-                </select>
             </div>
             <!-- Campo: Escriba su mensaje -->
             <div class="form-group mb-3">

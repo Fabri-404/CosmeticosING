@@ -111,7 +111,7 @@ $res = mysqli_query($db, $con_sql);
         <div class="container my-5">
             <!-- Subtítulo de eventos destacados -->
             <div class="featured-events-title text-center mb-4">
-                <h1>- - - EVENTOS DESTACADOS - - - </h1>
+                <h1>- - - PRODUCTOS DESTACADOS - - - </h1>
             </div>
 
             <!-- Carrusel de eventos -->
@@ -162,7 +162,7 @@ $res = mysqli_query($db, $con_sql);
 
             <!-- Carteles de Eventos -->
             <div class="container my-5">
-                <h1 class="event-title text-center mb-4">"¡No te pierdas los próximos espectáculos! Compra tu entrada en Ticket X Press"</h1>
+                <h1 class="event-title text-center mb-4">"¡No te pierdas los próximos productos! Compra tus productos en Beauty X Care"</h1>
                 <div class="row row-cols-1 row-cols-md-3 g-4">
                     <?php
                     mysqli_data_seek($res, 0); // Reiniciar el cursor de la consulta
@@ -177,7 +177,6 @@ $res = mysqli_query($db, $con_sql);
                                     <p class="card-text">
                                         <i class="fas fa-map-marker-alt"></i> <?php echo $reg['ubicacion']; ?><br>
                                         <i class="fas fa-calendar-alt"></i> <?php echo date('d M, Y', strtotime($reg['fecha_evento'])); ?><br>
-                                        <i class="fas fa-clock"></i> -<br>
                                         Bs <?php echo number_format($reg['precio'], 2, ',', '.'); ?>
                                     </p>
 
